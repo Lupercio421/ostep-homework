@@ -45,3 +45,11 @@ What are some of the elements stored in a process control block (PCB)?
 - The size of the process memory, the kernal stack, the process-states, the parent process, open files, the context to the switch, such as regis`.
 Which data structure is used to store PCBs?
 - A process table containing PCB structures.
+
+Why does the ordering of the python process-run.py -l 4:100,1:0 -c -p and python process-run.py -l 1:0,4:100 -c -p matter?
+- The order determines which process runs first. When the first process issues I/O, it blocks, letting the other process use the simulated CPU during the I/O wait. Reversing the order can therefore overlap CPU work with I/O and reduce total simulated time.
+
+On the reverse order python process-run.py -l 1:0,4:100 -c -p matter, during ticks 2-5, PID0 is blocked, waiting for the I/O device, while PID1 runs on the CPU. 
+
+python process-run.py -l 4:100,1:0 -c -p
+python process-run.py -l 1:0,4:100 -c -p

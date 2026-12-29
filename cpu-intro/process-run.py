@@ -76,7 +76,7 @@ class scheduler:
             else:
                 print('bad opcode %s (should be c or i)' % opcode)
                 exit(1)
-        return
+        
 
     def load(self, program_description):
         proc_id = self.new_process()
