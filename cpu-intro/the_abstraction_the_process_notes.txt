@@ -1,0 +1,47 @@
+After completing this node, you should be able to answer the following:
+
+How does the operating system provide the illusion to the user that it has more resources than it actually does?
+
+- Time sharing creates the illusion that the operating system has more CPUs than it physically contains by context switching. The OS can run one process, stop it, save it's CPU registers onto memory, and can load the saved state of another process onto the CPU.
+
+What is time sharing?
+- Time sharing is a mechanism that gives processes turns on the CPU, using context switching to preserve and restore each process's state.
+
+What is a process?
+- A process is a running instance of a program, with its own machine state and address space, including the program counter, stack pointer and frame pointer.
+
+Where is the currently executing instruction of the process stored?
+- The program counter stores the address of the next instruction to execute; the instruction is loaded from memory.
+
+What is a stack pointer?
+- Stack pointer points to the current top of the process`s stack
+
+What is a frame pointer?
+- Frame pointer points to the base of the current function's stack frame.
+
+How does the instruction pointer, stack pointer, and frame pointer differ?
+- The instruction pointer holds the address of the next instruciton to fetch, the stack pointer points to the top/current boundary of the stack, while the frame pointer identifies a function's stack frame, and a frame pointer identifies a function's stack frame, used to locate local variables and parameters.
+
+To restore a process, the program counter, address space, stack pointer, frame pointer should be restored because together these describe the process's execution state.
+
+What is the purpose of the pthread_join() function in thread programming?
+-  pthread_join() blocks the calling thread until the specified thread terminates and optionally receives the terminated thread's return value. This enables synchonization between threads where one thread needs to wait for another's result.
+
+Which function call is typically used to create a new thread in the POSIX threads API?
+- pthread_create() this method is the standard way to spawn new threads in Unix-like systems that follow the POSIX standard.
+
+What does fork return if successful? (PID means Process ID)
+- 0 to the child and the PID of the child to the parent
+
+What are the three process states?
+- The three process states are code, static date and the heap.
+- Running: process is running on a processor
+- Ready: a process is ready to run but for some reason, the OS has chosen not to run it at this given moment
+- Initial - process is being created
+- Blocked: process is not ready to run
+- Final/Zombie state: a process has not yet been cleaned up.
+
+What are some of the elements stored in a process control block (PCB)?
+- The size of the process memory, the kernal stack, the process-states, the parent process, open files, the context to the switch, such as regis`.
+Which data structure is used to store PCBs?
+- A process table containing PCB structures.
