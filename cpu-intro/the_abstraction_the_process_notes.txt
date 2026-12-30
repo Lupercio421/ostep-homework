@@ -46,6 +46,9 @@ What are some of the elements stored in a process control block (PCB)?
 Which data structure is used to store PCBs?
 - A process table containing PCB structures.
 
+What problem can occur if a thread exits without other threads calling pthread_join() on it?
+- If a joinable thread exits without being joined or detached, some resources remail allocated unti it is joined. Making it a "zombie thread".
+
 Why does the ordering of the python process-run.py -l 4:100,1:0 -c -p and python process-run.py -l 1:0,4:100 -c -p matter?
 - The order determines which process runs first. When the first process issues I/O, it blocks, letting the other process use the simulated CPU during the I/O wait. Reversing the order can therefore overlap CPU work with I/O and reduce total simulated time.
 
@@ -53,3 +56,24 @@ On the reverse order python process-run.py -l 1:0,4:100 -c -p matter, during tic
 
 python process-run.py -l 4:100,1:0 -c -p
 python process-run.py -l 1:0,4:100 -c -p
+
+python process-run.py -l 1:0,4:100 -c -S SWITCH_ON_END
+
+With SWITCH_ON_END, the scheduler doesn’t switch to PID 1 just because PID 0 issued I/O. See process-run.py.
+
+Why does PID 1 stay ready instead of using the CPU while PID 0 is blocked?
+- With SWITCH_ON_END, PID 0 remains the selected process while blocked. So PID 1 stays ready, and the simulated CPU is idle until PID 0's I/0 completes and PID 0 finishes.
+
+python process-run.py -l 1:0,4:100 -c -S SWITCH_ON_IO
+
+SWITCH_ON_IO is another process whenever one is WAITING fo I/0.
+
+python process-run.py -l 3:0,5:100,5:100,5:100 -S SWITCH_ON_IO -I IO_RUN_LATER
+
+Are system resourcs being effectively utilized?
+- Resources are used effectively when PID 1-3 run while PID 0 waits for the I/O, but the CPU is idle during later I/O waits once those processes have finished.
+
+python process-run.py -l 3:0,5:100,5:100,5:100 -S SWITCH_ON_IO -I IO_RUN_IMMEDIATE
+
+How does this behavior differ? Why might running a process that just completed an I/O again be a good idea.
+- It can issue the next I/O request sooner, keeping the I/O device busy.
